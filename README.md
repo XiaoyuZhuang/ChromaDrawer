@@ -3,8 +3,16 @@
 **极简到连设置也只是一个图标。** 打开常用页，整屏就是一张图标网格。加号、放大镜和设置齿轮占据前三格，和应用并排。没有常驻顶栏、标签栏或应用计数。关掉名称，就只剩图标。
 
 **A minimalist Android app drawer. Even Settings is an icon.** Favorites opens straight to a grid. Add, Search and Settings sit alongside your apps in the first three cells. Hide labels for an icons-only view with no toolbar, tab bar or app count.
+
 [中文](#中文) · [English](#english) · [Download APK / 下载](https://github.com/XiaoyuZhuang/ChromaDrawer/releases/latest) · [MIT](LICENSE)
 
+<p align="center">
+  <img src="docs/drawer-preview.png" width="620" alt="左边是常用页，添加、搜索和设置都在第一行。右边是带内置键盘的搜索页。Favorites on the left and Search with the built-in keyboard on the right.">
+</p>
+<p align="center">
+  <em>界面模拟图 · 左侧为常用，右侧为搜索 · 均已隐藏应用名称</em><br>
+  <em>UI mockups · Favorites (left) and Search (right) with app labels hidden</em>
+</p>
 
 ## 中文
 
