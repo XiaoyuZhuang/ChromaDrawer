@@ -14,9 +14,9 @@ Compare the APK hash against SHA256SUMS from the release, then check the signer.
 # Linux
 sha256sum -c SHA256SUMS
 # Windows PowerShell
-Get-FileHash .\ChromaDrawer-0.6.apk -Algorithm SHA256
+Get-FileHash .\ChromaDrawer-0.6.1.apk -Algorithm SHA256
 # Android SDK Build Tools
-apksigner verify --verbose --print-certs ChromaDrawer-0.6.apk
+apksigner verify --verbose --print-certs ChromaDrawer-0.6.1.apk
 ```
 
 ## Sign a personal build / 签署个人版本

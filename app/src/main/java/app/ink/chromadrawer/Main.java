@@ -848,7 +848,10 @@ public class Main extends Activity {
       return;
     }
     try {
-      startActivity(Intent.makeMainActivity(a.comp));
+      // Use launcher semantics so the target never sits above the drawer in its back stack.
+      Intent target = Intent.makeMainActivity(a.comp);
+      target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+      startActivity(target);
       if (page == 2) {
         query = "";
         refresh();

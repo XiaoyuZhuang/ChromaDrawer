@@ -1,14 +1,14 @@
 # ChromaDrawer · 彩虹抽屉
 
-> **从早期测试版升级**　公开版使用全新的签名。若已安装同包名的本地测试版，请先记录常用列表和设置，再卸载旧版并安装此 APK。卸载会清除应用数据。首次安装无需此步骤。
->
-> **Earlier local builds**　The public release uses a new signing key. If you have the earlier local build with the same package ID, record your preferences and favorites before uninstalling it. Uninstalling clears app data. New users can install the APK directly.
+**极简到连设置也只是一个图标。** 打开常用页，整屏就是一张图标网格。加号、放大镜和设置齿轮占据前三格，和应用并排。没有常驻顶栏、标签栏或应用计数。关掉名称，就只剩图标。
 
+**A minimalist Android app drawer. Even Settings is an icon.** Favorites opens straight to a grid. Add, Search and Settings sit alongside your apps in the first three cells. Hide labels for an icons-only view with no toolbar, tab bar or app count.
 [中文](#中文) · [English](#english) · [Download APK / 下载](https://github.com/XiaoyuZhuang/ChromaDrawer/releases/latest) · [MIT](LICENSE)
+
 
 ## 中文
 
-**记得图标是黄色，却想不起应用名？** 彩虹抽屉可以按图标颜色排列应用。把它放在手机桌面上，点一下就能找应用，无需更换默认桌面。支持 Android 10 及以上，界面为简体中文。
+按图标颜色找应用，或输入拼音首字母搜索。把彩虹抽屉放在原来的桌面上，不用更换启动器。支持 Android 10 及以上，界面为简体中文。
 
 ### 第一次使用
 
@@ -29,6 +29,10 @@
 
 在设置中统一调整列数、间距、形状和应用名称。想让图标紧密排列，可以关闭名称、选正方形、把间距调到零。图标自身的透明留白仍会保留。主题可跟随系统，也可选深色或浅色。主页支持纯色和相册图片，文字支持自动黑白、反色、自定义颜色和描边。
 
+> **从早期测试版升级**　公开版使用全新的签名。若已安装同包名的本地测试版，请先记录常用列表和设置，再卸载旧版并安装此 APK。卸载会清除应用数据。首次安装无需此步骤。
+>
+> **Earlier local builds**　The public release uses a new signing key. If you have the earlier local build with the same package ID, record your preferences and favorites before uninstalling it. Uninstalling clears app data. New users can install the APK directly.
+
 ### 数据与构建
 
 应用在本机读取可启动应用的名称和图标，偏好、常用列表和所选背景副本保存在应用私有目录。应用没有申请联网权限。选择系统键盘后，输入由你选用的输入法处理。
@@ -37,7 +41,7 @@
 
 ## English
 
-**Remember the icon color but forgot the app name?** ChromaDrawer groups Android apps by icon color. Open it from your existing home screen and keep your default launcher. Requires Android 10 or later. The app interface is in Simplified Chinese.
+Find apps by icon color or Pinyin initials. Open ChromaDrawer from your existing home screen and keep your default launcher. Requires Android 10 or later. The interface is in Simplified Chinese.
 
 ### Get started
 

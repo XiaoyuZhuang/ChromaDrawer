@@ -4,6 +4,12 @@
 >
 > **Earlier local builds**　The public release uses a new signing key. If you have the earlier local build with the same package ID, record your preferences and favorites before uninstalling it. Uninstalling clears app data. New users can install the APK directly.
 
+## v0.6.1
+
+从抽屉打开其他应用，回到系统桌面，再点彩虹抽屉，现在会打开所选的抽屉启动页。常用和搜索共用这项修复。GitHub v0.6 用户可以直接覆盖更新。
+
+Open an app from Favorites or Search, return to the home screen, then tap ChromaDrawer. The drawer opens on your configured start screen instead of bringing the previous app back. This update installs over the public v0.6 release.
+
 ## v0.6
 
 First public release. The Favorites grid starts with Add, Search and Settings. Search starts with Favorites and Settings. Preferences save automatically.
