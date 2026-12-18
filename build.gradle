@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application' version '8.9.2' apply false
+}
+
+def smoke = tasks.register('compileSmoke', JavaCompile) {
+    source fileTree('app/src/main/java') { include '**/Tone.java', '**/Match.java' }
+    source 'tests/Test.java'
+    destinationDirectory = layout.buildDirectory.dir('smoke')
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+    classpath = files()
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('smokeTest', JavaExec) {
+    dependsOn smoke
+    classpath = files(smoke.map { it.destinationDirectory.get() })
+    mainClass = 'app.ink.chromadrawer.Test'
+}

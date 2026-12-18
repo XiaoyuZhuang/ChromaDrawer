@@ -1,0 +1,75 @@
+name: Android
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test and assemble
+        run: ./gradlew smokeTest :app:assembleDebug :app:assembleRelease
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Sign and check the pinned certificate
+        env:
+          SIGNING: ${{ secrets.CHROMADRAWER_SIGNING }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          apk="ChromaDrawer-$version.apk"
+          "$sdk/aapt" dump badging app-release-unsigned.apk > "$RUNNER_TEMP/badging"
+          grep -F "versionName='$version'" "$RUNNER_TEMP/badging"
+          key="$RUNNER_TEMP/signing.p12"
+          trap 'rm -f "$key"' EXIT
+          jq -er .p12 <<< "$SIGNING" | base64 -d > "$key"
+          export PASS="$(jq -er .password <<< "$SIGNING")"
+          echo "::add-mask::$PASS"
+          unset SIGNING
+          "$sdk/apksigner" sign --ks "$key" --ks-pass env:PASS --ks-key-alias chromadrawer --v4-signing-enabled false --out "$apk" app-release-unsigned.apk
+          unset PASS
+          "$sdk/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/signature"
+          expected="$(openssl x509 -in docs/release-cert.pem -outform DER | sha256sum | cut -d' ' -f1)"
+          grep -F "certificate SHA-256 digest: $expected" "$RUNNER_TEMP/signature"
+          sha256sum "$apk" > SHA256SUMS
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "ChromaDrawer $GITHUB_REF_NAME · 彩虹抽屉" --notes-file CHANGELOG.md ChromaDrawer-*.apk SHA256SUMS docs/release-cert.pem
