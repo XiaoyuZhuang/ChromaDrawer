@@ -23,7 +23,7 @@ def shell(*args):
 
 def resumed():
     return next((s for s in shell("dumpsys", "activity", "activities").splitlines()
-                 if "ResumedActivity" in s or "topResumedActivity" in s), "")
+                 if "ResumedActivity" in s and "ActivityRecord{" in s), "")
 
 
 def expect(package):
@@ -72,13 +72,19 @@ with TemporaryDirectory() as tmp:
     apk = Path(tmp) / "probe.apk"
     run(TOOLS / "aapt2", "link", "-I", SDK / "platforms/android-35/android.jar",
         "--manifest", manifest, "-o", apk)
-    run(TOOLS / "apksigner", "sign", "--ks", Path.home() / ".android/debug.keystore",
+    key = Path(tmp) / "probe.p12"
+    run("keytool", "-genkeypair", "-alias", "probe", "-keyalg", "RSA", "-keystore", key,
+        "-storepass", "android", "-dname", "CN=Probe", "-validity", "2")
+    run(TOOLS / "apksigner", "sign", "--ks", key,
         "--ks-pass", "pass:android", apk)
     run("adb", "install", "-r", apk)
 
 run("adb", "install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
 shell("input", "keyevent", "KEYCODE_WAKEUP")
 shell("wm", "dismiss-keyguard")
+shell("wm", "size", "1080x2200")
+shell("wm", "density", "320")
+sleep(2)
 open_drawer()
 tap("AAAProbe")
 tap("完成")
